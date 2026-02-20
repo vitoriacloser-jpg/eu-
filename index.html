@@ -1,0 +1,860 @@
+import React, { useState, useEffect } from 'react';
+import { ArrowRight, Zap, TrendingUp, Pen, CheckCircle, Menu, X, MessageCircle, ArrowLeft } from 'lucide-react';
+
+export default function SiteCompleto() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const WHATSAPP_NUMBER = "37991243730";
+
+  const enviarWhatsApp = (servico, mensagem) => {
+    const mensagemFinal = `Olá! 👋 Tenho interesse em saber mais sobre *${servico}*.\n\n${mensagem}`;
+    const urlWhatsApp = `https://wa.me/55${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagemFinal)}`;
+    window.open(urlWhatsApp, '_blank');
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const portais = [
+    'Isto é Negócios', 'Isto é Tech', 'Isto é Bahia', 'Isto é Floripa',
+    'Isto é SC', 'RedeTV News', 'Gazeta de Brasília', 'Justiça News',
+    'Business Week BR', 'US News BR', 'Handelsblatt BR', 'People Brasil',
+    'Look Magazine', 'Business of Fashion', 'Success Magazine', 'Jornal do Recife',
+    'Correio do Pará', 'Correio do Ceará', 'Correio de Alagoas', 'Protagonistas do Brasil'
+  ];
+
+  // ============ COMPONENTES REUTILIZÁVEIS ============
+
+  const NavBar = () => (
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/95 backdrop-blur-md border-b border-white/10' : 'bg-transparent'}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <button 
+          onClick={() => setCurrentPage('home')}
+          className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
+          Vitória Oliver
+        </button>
+        
+        <div className="hidden md:flex gap-8">
+          {['home', 'portais', 'trafego', 'copywriting'].map((page) => (
+            <button 
+              key={page}
+              onClick={() => setCurrentPage(page)}
+              className={`text-sm font-medium transition-colors ${
+                currentPage === page ? 'text-cyan-400' : 'hover:text-cyan-400'
+              }`}>
+              {page === 'home' ? 'Home' : page === 'portais' ? 'Portais' : page === 'trafego' ? 'Tráfego Pago' : 'Copywriting'}
+            </button>
+          ))}
+          <button 
+            onClick={() => enviarWhatsApp('Portal Press', 'Olá! Gostaria de conhecer melhor seus serviços!')}
+            className="px-6 py-2 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg text-black font-bold hover:shadow-lg hover:shadow-cyan-400/50 transition-all flex items-center gap-2">
+            <MessageCircle size={18} /> Contato
+          </button>
+        </div>
+
+        <button className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {isMenuOpen && (
+        <div className="md:hidden bg-black/95 border-t border-white/10 p-4 space-y-4">
+          {['home', 'portais', 'trafego', 'copywriting'].map((page) => (
+            <button 
+              key={page}
+              onClick={() => { setCurrentPage(page); setIsMenuOpen(false); }}
+              className="block w-full text-left text-sm font-medium hover:text-cyan-400">
+              {page === 'home' ? 'Home' : page === 'portais' ? 'Portais' : page === 'trafego' ? 'Tráfego Pago' : 'Copywriting'}
+            </button>
+          ))}
+          <button 
+            onClick={() => { enviarWhatsApp('Portal Press', 'Olá!'); setIsMenuOpen(false); }}
+            className="w-full px-6 py-2 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg text-black font-bold flex items-center justify-center gap-2">
+            <MessageCircle size={18} /> Contato
+          </button>
+        </div>
+      )}
+    </nav>
+  );
+
+  const Footer = () => (
+    <footer className="border-t border-white/10 py-12 px-4">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <div className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-4">
+            Vitória Oliver
+          </div>
+          <p className="text-gray-500 text-sm">Soluções digitais completas em portais jornalísticos, tráfego pago e copywriting.</p>
+        </div>
+
+        <div>
+          <h4 className="font-bold mb-4">Serviços</h4>
+          <ul className="space-y-2 text-sm text-gray-400">
+            <li><button onClick={() => setCurrentPage('portais')} className="hover:text-cyan-400">Portais Jornalísticos</button></li>
+            <li><button onClick={() => setCurrentPage('trafego')} className="hover:text-cyan-400">Tráfego Pago</button></li>
+            <li><button onClick={() => setCurrentPage('copywriting')} className="hover:text-cyan-400">Copywriting</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="font-bold mb-4">Contato</h4>
+          <p className="text-sm text-gray-400">WhatsApp: (37) 99124-3730</p>
+          <p className="text-sm text-gray-400 mb-4">Email: contatovitoriaoliver8@gmail.com</p>
+          <p className="text-sm text-gray-400">Instagram: @vitoria_olyveer</p>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
+        <p>&copy; 2024 Vitória Oliver. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  );
+
+  // ============ PÁGINA HOME ============
+
+  const HomePage = () => (
+    <div className="min-h-screen bg-black text-white">
+      <NavBar />
+
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 px-4 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute top-1/2 -left-40 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        </div>
+
+        <div className="relative max-w-7xl mx-auto text-center">
+          <div className="mb-6 inline-block">
+            <span className="px-4 py-2 bg-cyan-500/10 border border-cyan-400/30 rounded-full text-sm font-medium text-cyan-300">
+              🚀 3 Serviços que Transformam seu Negócio Digital
+            </span>
+          </div>
+
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            Venda Mais,
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent"> Construa Autoridade</span>
+          </h1>
+
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+            Portais jornalísticos, tráfego pago estratégico e copywriting que converte. 
+            Tudo o que você precisa para dominar seu mercado digital.
+          </p>
+
+          <button 
+            onClick={() => enviarWhatsApp('Portal Press', 'Olá! Gostaria de conhecer melhor seus serviços!')}
+            className="px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold rounded-lg hover:shadow-2xl hover:shadow-cyan-400/50 transition-all transform hover:scale-105 flex items-center justify-center gap-2 mx-auto">
+            <MessageCircle size={20} /> Começar Agora
+          </button>
+        </div>
+      </section>
+
+      {/* Serviços Cards */}
+      <section className="py-20 px-4 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              Nossos <span className="text-cyan-400">Serviços</span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Card Portais */}
+            <div 
+              onClick={() => setCurrentPage('portais')}
+              className="group relative p-8 bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-400/10 cursor-pointer">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-blue-500/0 group-hover:from-cyan-500/10 group-hover:to-blue-500/5 rounded-2xl transition-all duration-300"></div>
+              
+              <div className="relative">
+                <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Zap size={32} className="text-black" />
+                </div>
+
+                <h3 className="text-2xl font-bold mb-3">Portais Jornalísticos</h3>
+                <p className="text-gray-400 mb-6">20 portais com 20M de acessos mensais. Publique, construa autoridade e gere credibilidade.</p>
+
+                <ul className="space-y-3 text-sm mb-6">
+                  {['20 portais nacionais', 'Indexado no Google', '4 planos flexíveis', 'Prova social garantida'].map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2 text-gray-300">
+                      <CheckCircle size={16} className="text-cyan-400" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <button className="text-cyan-400 font-bold text-sm group-hover:text-cyan-300 flex items-center gap-2">
+                  Conhecer Mais <ArrowRight size={16} />
+                </button>
+              </div>
+            </div>
+
+            {/* Card Tráfego Pago */}
+            <div 
+              onClick={() => setCurrentPage('trafego')}
+              className="group relative p-8 bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-400/10 cursor-pointer">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-blue-500/0 group-hover:from-cyan-500/10 group-hover:to-blue-500/5 rounded-2xl transition-all duration-300"></div>
+              
+              <div className="relative">
+                <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <TrendingUp size={32} className="text-black" />
+                </div>
+
+                <h3 className="text-2xl font-bold mb-3">Tráfego Pago Premium</h3>
+                <p className="text-gray-400 mb-6">Campanhas estratégicas em Meta e Google. Vendas, leads e agendamentos mensuráveis.</p>
+
+                <ul className="space-y-3 text-sm mb-6">
+                  {['Meta Ads + Google Ads', 'Estratégia customizada', 'Otimização contínua', 'ROI garantido'].map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2 text-gray-300">
+                      <CheckCircle size={16} className="text-purple-400" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <button className="text-purple-400 font-bold text-sm group-hover:text-purple-300 flex items-center gap-2">
+                  Conhecer Mais <ArrowRight size={16} />
+                </button>
+              </div>
+            </div>
+
+            {/* Card Copywriting */}
+            <div 
+              onClick={() => setCurrentPage('copywriting')}
+              className="group relative p-8 bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl hover:border-cyan-400/50 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-400/10 cursor-pointer">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-blue-500/0 group-hover:from-cyan-500/10 group-hover:to-blue-500/5 rounded-2xl transition-all duration-300"></div>
+              
+              <div className="relative">
+                <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Pen size={32} className="text-black" />
+                </div>
+
+                <h3 className="text-2xl font-bold mb-3">Copywriting de Conversão</h3>
+                <p className="text-gray-400 mb-6">Textos que vendem. Landing pages, emails, anúncios que convertem visitantes em clientes.</p>
+
+                <ul className="space-y-3 text-sm mb-6">
+                  {['Landing pages', 'Sequências de email', 'Copy para anúncios', 'Textos que vendem'].map((feature, i) => (
+                    <li key={i} className="flex items-center gap-2 text-gray-300">
+                      <CheckCircle size={16} className="text-yellow-400" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <button className="text-yellow-400 font-bold text-sm group-hover:text-yellow-300 flex items-center gap-2">
+                  Conhecer Mais <ArrowRight size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+
+  // ============ PÁGINA PORTAIS ============
+
+  const PortaisPage = () => {
+    const planosPortais = [
+      {
+        nome: 'MATÉRIA ÚNICA',
+        descricao: 'Ideal para quem quer prova social e presença no Google',
+        features: [
+          '1 matéria jornalística',
+          'Publicada em 20 portais nacionais',
+          'Indexada no Google',
+          'Usar em redes sociais e vendas'
+        ],
+        preco: 'R$ 350,00',
+        periodo: 'Pagamento único',
+        destaque: false
+      },
+      {
+        nome: 'PREMIUM – MATÉRIAS ILIMITADAS',
+        descricao: 'Para quem quer autoridade contínua',
+        features: [
+          'Publicações ilimitadas',
+          'Em 20 portais enquanto estiver ativo',
+          'Forte indexação Google',
+          '30% desconto no plano anual'
+        ],
+        preco: 'R$ 690',
+        periodo: '/mês',
+        destaque: true
+      },
+      {
+        nome: 'COLUNISTA MENSAL',
+        descricao: 'Perfeito para se posicionar como especialista',
+        features: [
+          '1 coluna por mês',
+          'Publicada nos 20 portais',
+          'Assinada com seu nome',
+          '30% desconto no plano anual'
+        ],
+        preco: 'R$ 295',
+        periodo: '/mês',
+        destaque: false
+      },
+      {
+        nome: 'COLUNISTA SEMANAL',
+        descricao: 'Para máxima autoridade e recorrência',
+        features: [
+          '1 coluna por semana',
+          'Nos 20 portais',
+          'Presença forte e recorrente',
+          '30% desconto no plano anual'
+        ],
+        preco: 'R$ 490',
+        periodo: '/mês',
+        destaque: false
+      }
+    ];
+
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <NavBar />
+
+        {/* Back Button */}
+        <div className="pt-28 px-4">
+          <div className="max-w-7xl mx-auto">
+            <button 
+              onClick={() => setCurrentPage('home')}
+              className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold mb-8">
+              <ArrowLeft size={20} /> Voltar para Home
+            </button>
+          </div>
+        </div>
+
+        {/* Hero */}
+        <section className="relative py-20 px-4 overflow-hidden">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl animate-pulse"></div>
+          </div>
+
+          <div className="relative max-w-7xl mx-auto text-center">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+              Portais <span className="text-cyan-400">Jornalísticos</span>
+            </h1>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Rede de 20 portais nacionais com 20 milhões de acessos mensais. Publique, construa autoridade e gere credibilidade online.
+            </p>
+          </div>
+        </section>
+
+        {/* Portais Grid */}
+        <section className="py-20 px-4 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-3xl font-bold mb-8">Conheça Nossa Rede</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+              {portais.map((portal, i) => (
+                <div key={i} className="p-4 bg-white/5 border border-white/10 rounded-lg hover:border-cyan-400/50 transition-all text-center">
+                  <p className="text-sm font-medium">{portal}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-8 bg-white/5 border border-white/10 rounded-xl mb-12">
+              <p className="text-center text-gray-300">
+                <span className="text-cyan-400 text-2xl font-bold">20 Milhões+</span> de acessos mensais | 
+                <span className="text-cyan-400 text-2xl font-bold"> 100%</span> Indexado no Google
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Planos */}
+        <section className="py-20 px-4">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-4xl font-bold mb-16 text-center">Escolha Seu <span className="text-cyan-400">Plano</span></h2>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {planosPortais.map((plano, i) => (
+                <div 
+                  key={i} 
+                  className={`relative p-6 rounded-2xl transition-all duration-300 ${
+                    plano.destaque 
+                      ? 'bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border-2 border-cyan-400 scale-105 shadow-2xl shadow-cyan-400/20' 
+                      : 'bg-white/5 border border-white/10 hover:border-cyan-400/50'
+                  }`}
+                >
+                  {plano.destaque && (
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                      <span className="px-4 py-1 bg-gradient-to-r from-cyan-400 to-blue-500 text-black text-xs font-bold rounded-full">
+                        MAIS POPULAR
+                      </span>
+                    </div>
+                  )}
+
+                  <h3 className="text-lg font-bold mb-2">{plano.nome}</h3>
+                  <p className="text-sm text-gray-400 mb-4">{plano.descricao}</p>
+
+                  <div className="mb-6">
+                    <span className="text-3xl font-bold text-cyan-400">{plano.preco}</span>
+                    <span className="text-gray-400 ml-2">{plano.periodo}</span>
+                  </div>
+
+                  <ul className="space-y-3 mb-6">
+                    {plano.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-2 text-sm text-gray-300">
+                        <CheckCircle size={16} className="text-cyan-400 mt-0.5 flex-shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button 
+                    onClick={() => enviarWhatsApp(plano.nome, `Tenho interesse no plano ${plano.nome} - ${plano.preco}${plano.periodo}`)}
+                    className={`w-full py-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 ${
+                      plano.destaque
+                        ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-black hover:shadow-lg hover:shadow-cyan-400/50'
+                        : 'border border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10'
+                    }`}
+                  >
+                    <MessageCircle size={18} /> Contratar
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-16 p-8 bg-white/5 border border-white/10 rounded-2xl">
+              <h3 className="text-2xl font-bold mb-6">✅ Todos os planos incluem:</h3>
+              <div className="grid md:grid-cols-2 gap-4">
+                {[
+                  'Publicados em portais indexados no Google',
+                  'Geram backlinks e fortalecimento de reputação',
+                  'Ajudam no posicionamento de autoridade',
+                  'Podem ser usados em redes sociais, vendas e apresentações'
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <CheckCircle size={20} className="text-cyan-400 flex-shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-20 px-4 relative overflow-hidden">
+          <div className="absolute inset-0">
+            <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl"></div>
+          </div>
+
+          <div className="relative max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl font-bold mb-6">Pronto para Publicar?</h2>
+            <p className="text-xl text-gray-400 mb-10">
+              Fale conosco via WhatsApp e escolha o plano perfeito para você.
+            </p>
+
+            <button 
+              onClick={() => enviarWhatsApp('Portais Jornalísticos', 'Olá! Gostaria de saber mais sobre como publicar nos portais de vocês!')}
+              className="px-10 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 text-black font-bold text-lg rounded-lg hover:shadow-2xl hover:shadow-cyan-400/50 transition-all transform hover:scale-105 flex items-center justify-center gap-2 mx-auto">
+              <MessageCircle size={24} /> Enviar Mensagem WhatsApp
+            </button>
+          </div>
+        </section>
+
+        <Footer />
+      </div>
+    );
+  };
+
+  // ============ PÁGINA TRÁFEGO PAGO ============
+
+  const TrafegoPage = () => {
+    const planosTrafe = [
+      {
+        nome: 'ESSENCIAL',
+        features: [
+          'Estrutura inicial de campanhas',
+          'Meta Ads OU Google Ads',
+          'Análise básica de público-alvo',
+          'Pixel e eventos configurados',
+          '1 objetivo principal',
+          'Até 3 variações de anúncios',
+          'Monitoramento 30 dias'
+        ],
+        destaque: false
+      },
+      {
+        nome: 'ESTRATÉGICO',
+        features: [
+          'Estrutura completa de funil',
+          'Meta Ads + Google Ads',
+          'Análise aprofundada de público',
+          'Testes A/B contínuos',
+          'Otimização semanal',
+          'Relatórios detalhados semanais',
+          'Suporte prioritário'
+        ],
+        destaque: true
+      },
+      {
+        nome: 'PREMIUM',
+        features: [
+          'Gestão completa personalizada',
+          'Meta Ads + Google Ads + expansões',
+          'Funil completo (topo, meio, fundo)',
+          'Reuniões estratégicas mensais',
+          'Planejamento criativo estratégico',
+          'Otimizações diárias',
+          'Relatórios quinzenais + insights'
+        ],
+        destaque: false
+      }
+    ];
+
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <NavBar />
+
+        <div className="pt-28 px-4">
+          <div className="max-w-7xl mx-auto">
+            <button 
+              onClick={() => setCurrentPage('home')}
+              className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold mb-8">
+              <ArrowLeft size={20} /> Voltar para Home
+            </button>
+          </div>
+        </div>
+
+        {/* Hero */}
+        <section className="relative py-20 px-4 overflow-hidden">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
+          </div>
+
+          <div className="relative max-w-7xl mx-auto text-center">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+              Tráfego Pago <span className="text-purple-400">Premium</span>
+            </h1>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Campanhas estratégicas em Meta Ads e Google Ads. Vendas, leads e agendamentos mensuráveis através de análise, testes e otimização contínua.
+            </p>
+          </div>
+        </section>
+
+        {/* Descrição */}
+        <section className="py-20 px-4">
+          <div className="max-w-4xl mx-auto space-y-8">
+            <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
+              <h2 className="text-2xl font-bold mb-4">O que é Gestão de Tráfego Pago?</h2>
+              <p className="text-gray-300 leading-relaxed">
+                Não é apenas "colocar dinheiro em anúncios". É ESTRATÉGIA. Análise profunda do seu público, estruturação inteligente de campanhas, testes contínuos e otimização baseada em dados reais. Cada real investido deve retornar em vendas, leads ou agendamentos.
+              </p>
+            </div>
+
+            <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
+              <h2 className="text-2xl font-bold mb-4">Nosso Processo</h2>
+              <div className="space-y-4">
+                <div className="flex gap-4">
+                  <div className="bg-purple-500/20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">1</div>
+                  <div><strong>Análise Inicial:</strong> Compreensão completa do seu negócio e público-alvo</div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="bg-purple-500/20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">2</div>
+                  <div><strong>Estrutura Estratégica:</strong> Funil personalizado, segmentação e configuração de pixels</div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="bg-purple-500/20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">3</div>
+                  <div><strong>Criação e Testes:</strong> Criativos, copy persuasivo e testes A/B contínuos</div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="bg-purple-500/20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">4</div>
+                  <div><strong>Otimização Contínua:</strong> Ajustes em tempo real baseados em performance</div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="bg-purple-500/20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">5</div>
+                  <div><strong>Relatórios e Estratégia:</strong> Análise detalhada e propostas de melhorias</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Planos */}
+        <section className="py-20 px-4">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-4xl font-bold mb-16 text-center">Escolha Seu <span className="text-purple-400">Plano</span></h2>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {planosTrafe.map((plano, i) => (
+                <div 
+                  key={i} 
+                  className={`relative p-6 rounded-2xl transition-all duration-300 ${
+                    plano.destaque 
+                      ? 'bg-gradient-to-br from-purple-500/20 to-pink-500/20 border-2 border-purple-400 scale-105 shadow-2xl shadow-purple-400/20' 
+                      : 'bg-white/5 border border-white/10 hover:border-purple-400/50'
+                  }`}
+                >
+                  {plano.destaque && (
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                      <span className="px-4 py-1 bg-gradient-to-r from-purple-400 to-pink-500 text-black text-xs font-bold rounded-full">
+                        MAIS POPULAR
+                      </span>
+                    </div>
+                  )}
+
+                  <h3 className="text-2xl font-bold mb-6">{plano.nome}</h3>
+
+                  <ul className="space-y-3 mb-8">
+                    {plano.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-2 text-sm text-gray-300">
+                        <CheckCircle size={16} className={`${plano.destaque ? 'text-purple-400' : 'text-purple-400'} mt-0.5 flex-shrink-0`} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button 
+                    onClick={() => enviarWhatsApp(`Tráfego Pago - ${plano.nome}`, `Tenho interesse no pacote ${plano.nome}. Gostaria de conhecer os valores!`)}
+                    className={`w-full py-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 ${
+                      plano.destaque
+                        ? 'bg-gradient-to-r from-purple-400 to-pink-500 text-black hover:shadow-lg hover:shadow-purple-400/50'
+                        : 'border border-purple-400/50 text-purple-400 hover:bg-purple-400/10'
+                    }`}
+                  >
+                    <MessageCircle size={18} /> Solicitar Proposta
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-20 px-4 relative overflow-hidden">
+          <div className="absolute inset-0">
+            <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl"></div>
+          </div>
+
+          <div className="relative max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl font-bold mb-6">Pronto para Escalar?</h2>
+            <p className="text-xl text-gray-400 mb-10">
+              Fale conosco via WhatsApp para uma consultoria gratuita.
+            </p>
+
+            <button 
+              onClick={() => enviarWhatsApp('Tráfego Pago', 'Olá! Gostaria de saber mais sobre como começar com tráfego pago!')}
+              className="px-10 py-4 bg-gradient-to-r from-purple-400 to-pink-500 text-black font-bold text-lg rounded-lg hover:shadow-2xl hover:shadow-purple-400/50 transition-all transform hover:scale-105 flex items-center justify-center gap-2 mx-auto">
+              <MessageCircle size={24} /> Enviar Mensagem WhatsApp
+            </button>
+          </div>
+        </section>
+
+        <Footer />
+      </div>
+    );
+  };
+
+  // ============ PÁGINA COPYWRITING ============
+
+  const CopywritingPage = () => {
+    const planosCopy = [
+      {
+        nome: 'ESSENCIAL',
+        features: [
+          'Copy para página simples',
+          'Página de vendas curta ou captura',
+          'Estrutura estratégica completa',
+          'Headlines + promessa + argumentos',
+          'Até 2 rodadas de revisão',
+          'Entrega em 7-10 dias'
+        ],
+        destaque: false
+      },
+      {
+        nome: 'ESTRATÉGICO',
+        features: [
+          'Copy para página de vendas longa',
+          'Funil de lançamento completo',
+          'Análise profunda de avatar',
+          'Big idea e posicionamento',
+          'Estrutura completa de persuasão',
+          'Quebra de objeções',
+          'Otimizações após análise',
+          'Entrega em 14-21 dias'
+        ],
+        destaque: true
+      },
+      {
+        nome: 'PREMIUM',
+        features: [
+          'Estratégia completa de comunicação',
+          'Copy: página + emails + anúncios',
+          'Avatar detalhado',
+          'Análise profunda de mercado',
+          'Big idea + posicionamento único',
+          'Testes A/B de headlines',
+          'Acompanhamento pós-lançamento',
+          'Suporte VIP + otimizações'
+        ],
+        destaque: false
+      }
+    ];
+
+    return (
+      <div className="min-h-screen bg-black text-white">
+        <NavBar />
+
+        <div className="pt-28 px-4">
+          <div className="max-w-7xl mx-auto">
+            <button 
+              onClick={() => setCurrentPage('home')}
+              className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold mb-8">
+              <ArrowLeft size={20} /> Voltar para Home
+            </button>
+          </div>
+        </div>
+
+        {/* Hero */}
+        <section className="relative py-20 px-4 overflow-hidden">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-yellow-500/20 rounded-full blur-3xl animate-pulse"></div>
+          </div>
+
+          <div className="relative max-w-7xl mx-auto text-center">
+            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+              Copywriting de <span className="text-yellow-400">Conversão</span>
+            </h1>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Textos estratégicos que VENDEM. Landing pages, emails, anúncios que convertem visitantes em clientes através de psicologia e persuasão.
+            </p>
+          </div>
+        </section>
+
+        {/* Descrição */}
+        <section className="py-20 px-4">
+          <div className="max-w-4xl mx-auto space-y-8">
+            <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
+              <h2 className="text-2xl font-bold mb-4">Copy Profissional vs Textos Genéricos</h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h3 className="font-bold text-red-400 mb-3">❌ Textos Genéricos</h3>
+                  <ul className="space-y-2 text-sm text-gray-400">
+                    <li>• Focam em descrever</li>
+                    <li>• Não persuadem</li>
+                    <li>• Faltam estratégia e psicologia</li>
+                    <li>• Não quebram objeções</li>
+                    <li>• Resultado: poucos compradores</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-bold text-green-400 mb-3">✅ Copy Profissional</h3>
+                  <ul className="space-y-2 text-sm text-gray-400">
+                    <li>• Foca em RESULTADOS</li>
+                    <li>• Persuade através de psicologia</li>
+                    <li>• Estrutura estratégica completa</li>
+                    <li>• Antecipa e quebra objeções</li>
+                    <li>• Resultado: mais conversões</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
+              <h2 className="text-2xl font-bold mb-4">Por Que Copy Impacta Faturamento?</h2>
+              <p className="text-gray-300 leading-relaxed mb-4">
+                Um texto genérico pode converter 1% de visitantes. Um copy estratégico pode converter 5%, 10% ou mais.
+              </p>
+              <p className="text-yellow-400 font-bold">
+                A diferença? Dezenas de milhares de reais em faturamento.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Planos */}
+        <section className="py-20 px-4">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="text-4xl font-bold mb-16 text-center">Escolha Seu <span className="text-yellow-400">Plano</span></h2>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {planosCopy.map((plano, i) => (
+                <div 
+                  key={i} 
+                  className={`relative p-6 rounded-2xl transition-all duration-300 ${
+                    plano.destaque 
+                      ? 'bg-gradient-to-br from-yellow-500/20 to-orange-500/20 border-2 border-yellow-400 scale-105 shadow-2xl shadow-yellow-400/20' 
+                      : 'bg-white/5 border border-white/10 hover:border-yellow-400/50'
+                  }`}
+                >
+                  {plano.destaque && (
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                      <span className="px-4 py-1 bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-xs font-bold rounded-full">
+                        MAIS POPULAR
+                      </span>
+                    </div>
+                  )}
+
+                  <h3 className="text-2xl font-bold mb-6">{plano.nome}</h3>
+
+                  <ul className="space-y-3 mb-8">
+                    {plano.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-2 text-sm text-gray-300">
+                        <CheckCircle size={16} className={`${plano.destaque ? 'text-yellow-400' : 'text-yellow-400'} mt-0.5 flex-shrink-0`} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button 
+                    onClick={() => enviarWhatsApp(`Copywriting - ${plano.nome}`, `Tenho interesse no pacote ${plano.nome}. Gostaria de conhecer a proposta!`)}
+                    className={`w-full py-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 ${
+                      plano.destaque
+                        ? 'bg-gradient-to-r from-yellow-400 to-orange-500 text-black hover:shadow-lg hover:shadow-yellow-400/50'
+                        : 'border border-yellow-400/50 text-yellow-400 hover:bg-yellow-400/10'
+                    }`}
+                  >
+                    <MessageCircle size={18} /> Solicitar Proposta
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-20 px-4 relative overflow-hidden">
+          <div className="absolute inset-0">
+            <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-yellow-500/20 rounded-full blur-3xl"></div>
+          </div>
+
+          <div className="relative max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl font-bold mb-6">Pronto para Vender Mais?</h2>
+            <p className="text-xl text-gray-400 mb-10">
+              Fale conosco via WhatsApp para uma consultoria personalizada.
+            </p>
+
+            <button 
+              onClick={() => enviarWhatsApp('Copywriting', 'Olá! Gostaria de saber mais sobre como melhorar minha copy!')}
+              className="px-10 py-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold text-lg rounded-lg hover:shadow-2xl hover:shadow-yellow-400/50 transition-all transform hover:scale-105 flex items-center justify-center gap-2 mx-auto">
+              <MessageCircle size={24} /> Enviar Mensagem WhatsApp
+            </button>
+          </div>
+        </section>
+
+        <Footer />
+      </div>
+    );
+  };
+
+  // ============ RENDERIZAR PÁGINA ============
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {currentPage === 'home' && <HomePage />}
+      {currentPage === 'portais' && <PortaisPage />}
+      {currentPage === 'trafego' && <TrafegoPage />}
+      {currentPage === 'copywriting' && <CopywritingPage />}
+    </div>
+  );
+}
